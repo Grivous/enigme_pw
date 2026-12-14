@@ -14,7 +14,7 @@
   }
   const R = id => pw => RULES[id - 1].check(pw);
 
-  eq(RULES.length, 11, "11 règles");
+  eq(RULES.length, 10, "10 règles");
   eq(R(1)("abcdefg"), false, "R1 7"); eq(R(1)("abcdefgh"), true, "R1 8");
   eq(R(2)("abc"), false, "R2 min"); eq(R(2)("aBc"), true, "R2 maj");
   eq(R(3)("abc"), false, "R3 sans"); eq(R(3)("a1"), true, "R3 avec");
@@ -28,17 +28,17 @@
   eq(R(7)("U235Co60"), false, "R7 deux"); eq(R(7)("Co60Co60"), false, "R7 doublon");
   eq(R(7)(""), false, "R7 vide"); eq(R(7)("xH3x"), true, "R7 H3");
   eq(chosenIsotope("aU238b"), "U238", "iso U238"); eq(chosenIsotope("Pu239"), "Pu239", "iso Pu239");
-  eq(R(8)("9999x6"), true, "R8 42"); eq(R(8)("99995"), false, "R8 41");
+  eq(R(8)("x5"), true, "R8 5"); eq(R(8)("9x2x7"), false, "R8 18"); eq(R(8)("x9"), false, "R8 9"); eq(R(8)("abc"), false, "R8 0");
   eq(R(9)("Co60x27"), true, "R9 ok"); eq(R(9)("Co60x92"), false, "R9 mauvais Z"); eq(R(9)("27"), false, "R9 sans iso");
   eq(R(9)("H3"), false, "R9 H3 sans 1"); eq(R(9)("H3x1"), true, "R9 H3 avec 1");
-  eq(R(10)("a".repeat(23)), true, "R10 23"); eq(R(10)("a".repeat(22)), false, "R10 22"); eq(R(10)("ab☢"), true, "R10 emoji");
-  eq(R(11)("abc"), true, "R11 ok"); eq(R(11)("abbc"), false, "R11 bb");
-  eq(R(11)("aA"), true, "R11 casse"); eq(R(11)("x2000"), false, "R11 00"); eq(R(11)("☢☢"), false, "R11 emoji");
+  eq(R(10)("abc"), true, "R10 ok"); eq(R(10)("abbc"), false, "R10 bb");
+  eq(R(10)("aA"), true, "R10 casse"); eq(R(10)("x2000"), false, "R10 00"); eq(R(10)("☢☢"), false, "R10 emoji");
 
   const full = {
-    "Alpha!1950U235x92x6": "1950-U235-19",
-    "Alpha!1950H3x1x9x8x6yzw": "1950-H3-23",
-    "Alpha!2000U235x92x991ab": null,
+    "Alpha!1950U235x92x1": "1950-U235-37",
+    "Alpha!1950H3x1": "1950-H3-19",
+    "Alpha!1950U235x92": null,
+    "Alpha!2003U235x92x1": null,
     "Gamma?1999Co60x27": null,
   };
   for (const [pw, ans] of Object.entries(full)) {
@@ -48,11 +48,11 @@
   }
 
   eq(revealedCount(0, ""), 1, "révèle 1");
-  eq(revealedCount(0, "Alpha!1950U235x92x6"), 11, "révèle 11");
+  eq(revealedCount(0, "Alpha!1950U235x92x1"), 10, "révèle 10");
   eq(revealedCount(5, ""), 5, "ne recule pas");
-  eq(isWon(11, "Alpha!1950U235x92x6"), true, "gagné");
-  eq(isWon(10, "Alpha!1950U235x92x6"), false, "pas tout révélé");
-  eq(isWon(11, "Alpha!2000U235Co60"), false, "règles rouges");
+  eq(isWon(10, "Alpha!1950U235x92x1"), true, "gagné");
+  eq(isWon(9, "Alpha!1950U235x92x1"), false, "pas tout révélé");
+  eq(isWon(10, "Alpha!2000U235Co60"), false, "règles rouges");
 
   document.getElementById("out").textContent = fails.length ? "FAIL\n" + fails.join("\n") : `PASS ${n}`;
 </script>

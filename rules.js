@@ -10,7 +10,6 @@ const RADIATIONS = ["alpha", "beta", "gamma", "neutron", "proton", "positron", "
 
 const YEAR_MIN = 1950;
 const YEAR_MAX = 2009;
-const DIGIT_SUM = 42;
 
 // Notation chimique exacte (sensible à la casse), plus longues d'abord.
 const ISOTOPE_RE = new RegExp(
@@ -73,16 +72,14 @@ const RULES = [
   { id: 7, text: "Ton mot de passe doit contenir un isotope radioactif, en notation chimique. Un seul !",
     hint: true,
     check: pw => chosenIsotope(pw) !== null },
-  { id: 8, text: `La somme des chiffres de ton mot de passe doit être égale à ${DIGIT_SUM}.`,
-    check: pw => digitSum(pw) === DIGIT_SUM },
+  { id: 8, text: "La somme des chiffres de ton mot de passe doit être un nombre premier.",
+    check: pw => isPrime(digitSum(pw)) },
   { id: 9, text: "Ton mot de passe doit contenir le numéro atomique de ton isotope.",
     check: pw => {
       const iso = chosenIsotope(pw);
       return iso !== null && pw.replace(iso, "").includes(String(ISOTOPES[iso]));
     } },
-  { id: 10, text: "La longueur de ton mot de passe doit être un nombre premier.",
-    check: pw => isPrime(length(pw)) },
-  { id: 11, text: "Ton mot de passe ne doit pas contenir 2 caractères identiques à la suite.",
+  { id: 10, text: "Ton mot de passe ne doit pas contenir 2 caractères identiques à la suite.",
     check: pw => !hasDoubleChar(pw) },
 ];
 
@@ -92,7 +89,7 @@ function hasDoubleChar(pw) {
   return chars.some((c, i) => i > 0 && c === chars[i - 1]);
 }
 
-// Réponse finale : année de naissance + isotope + longueur (nombre premier).
+// Réponse finale : année de naissance + isotope + somme des chiffres (nombre premier).
 function finalAnswer(pw) {
-  return `${findYear(pw)}-${chosenIsotope(pw)}-${length(pw)}`;
+  return `${findYear(pw)}-${chosenIsotope(pw)}-${digitSum(pw)}`;
 }
