@@ -66,11 +66,11 @@ const RULES = [
     check: pw => /\d/.test(pw) },
   { id: 4, text: "Ton mot de passe doit contenir au moins un caractère spécial.",
     check: pw => /[^\p{L}\p{N}\s]/u.test(pw) },
-  { id: 5, text: `Ton mot de passe doit contenir ton année de naissance (entre ${YEAR_MIN} et ${YEAR_MAX}).`,
+  { id: 5, text: `Ton mot de passe doit contenir ton année de naissance.`,
     check: pw => findYear(pw) !== null },
   { id: 6, text: "Ton mot de passe doit contenir le nom d'un rayonnement.",
     check: pw => RADIATIONS.some(r => normalize(pw).includes(r)) },
-  { id: 7, text: "Ton mot de passe doit contenir un isotope radioactif, en notation chimique (ex : Co60). Un seul !",
+  { id: 7, text: "Ton mot de passe doit contenir un isotope radioactif, en notation chimique. Un seul !",
     hint: true,
     check: pw => chosenIsotope(pw) !== null },
   { id: 8, text: `La somme des chiffres de ton mot de passe doit être égale à ${DIGIT_SUM}.`,
@@ -82,7 +82,15 @@ const RULES = [
     } },
   { id: 10, text: "La longueur de ton mot de passe doit être un nombre premier.",
     check: pw => isPrime(length(pw)) },
+  { id: 11, text: "Ton mot de passe ne doit pas contenir 2 caractères identiques à la suite.",
+    check: pw => !hasDoubleChar(pw) },
 ];
+
+// Deux caractères identiques consécutifs (sensible à la casse : "aA" est autorisé).
+function hasDoubleChar(pw) {
+  const chars = [...pw];
+  return chars.some((c, i) => i > 0 && c === chars[i - 1]);
+}
 
 // Réponse finale : année de naissance + isotope + longueur (nombre premier).
 function finalAnswer(pw) {

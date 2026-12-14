@@ -1,9 +1,9 @@
 # ☢ Le mot de passe radioactif
 
-Énigme web : le joueur construit un mot de passe soumis à 10 règles qui apparaissent au fur et à mesure
-(vert = respectée, rouge = non respectée). Une fois les 10 règles validées, une réponse s'affiche :
+Énigme web : le joueur construit un mot de passe soumis à 11 règles qui apparaissent au fur et à mesure
+(vert = respectée, rouge = non respectée). Une fois les 11 règles validées, une réponse s'affiche :
 
-    <année de naissance>-<isotope>-<longueur du mot de passe>   ex : 2000-U235-23
+    <année de naissance>-<isotope>-<longueur du mot de passe>   ex : 1950-U235-19
 
 Le joueur transmet cette réponse à l'organisateur, qui peut la vérifier (année plausible,
 isotope de la liste, longueur = nombre premier).
