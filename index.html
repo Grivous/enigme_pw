@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le mot de passe radioactif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1><span class="trefoil">☢</span> Le mot de passe radioactif</h1>
+    <p class="intro">Choisis un mot de passe. Attention, les exigences vont évoluer…</p>
+
+    <textarea id="pw" rows="2" spellcheck="false" autocomplete="off"
+      autocapitalize="off" placeholder="Saisis ton mot de passe"></textarea>
+    <div id="counter" class="counter"></div>
+
+    <section id="win" class="win" hidden>
+      <h2>Bravo, mot de passe validé !</h2>
+      <p>Transmets cette réponse à l'organisateur :</p>
+      <div class="answer-row">
+        <code id="answer"></code>
+        <button id="copy" type="button">Copier</button>
+      </div>
+    </section>
+
+    <ul id="rules" class="rules"></ul>
+  </main>
+  <script src="rules.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
