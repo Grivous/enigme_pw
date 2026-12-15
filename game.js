@@ -11,6 +11,11 @@ function isWon(revealed, pw) {
   return revealed === RULES.length && RULES.every(r => r.check(pw));
 }
 
+// Espaces, tabulations et sauts de ligne sont refusés.
+function stripWhitespace(s) {
+  return s.replace(/\s/g, "");
+}
+
 function initGame() {
   const input = document.getElementById("pw");
   const counter = document.getElementById("counter");
@@ -19,9 +24,6 @@ function initGame() {
   const answer = document.getElementById("answer");
   const copy = document.getElementById("copy");
   let revealed = 0;
-
-  const isoList = Object.entries(ISOTOPES)
-    .map(([k, z]) => `${k} (Z=${z})`).join(", ");
 
   function render() {
     const pw = input.value;
@@ -41,14 +43,6 @@ function initGame() {
       body.className = "body";
       body.textContent = rule.text;
       li.append(head, body);
-      if (rule.hint) {
-        const d = document.createElement("details");
-        d.innerHTML = "<summary>Isotopes acceptés</summary>";
-        const p = document.createElement("p");
-        p.textContent = isoList;
-        d.append(p);
-        li.append(d);
-      }
       list.append(li);
     }
 
@@ -57,7 +51,20 @@ function initGame() {
     if (won) answer.textContent = finalAnswer(pw);
   }
 
-  input.addEventListener("input", render);
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") e.preventDefault();
+  });
+  input.addEventListener("input", () => {
+    const v = input.value;
+    const clean = stripWhitespace(v);
+    if (clean !== v) {
+      // Retire les blancs (ex. collage) en gardant le curseur au bon endroit.
+      const caret = stripWhitespace(v.slice(0, input.selectionStart)).length;
+      input.value = clean;
+      input.setSelectionRange(caret, caret);
+    }
+    render();
+  });
   copy.addEventListener("click", () => {
     navigator.clipboard?.writeText(answer.textContent).then(() => {
       copy.textContent = "Copié !";

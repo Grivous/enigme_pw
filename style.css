@@ -57,9 +57,6 @@ textarea:focus { outline: none; border-color: var(--accent); }
 .rules .head { font-weight: 700; font-size: .85rem; margin-bottom: 2px; }
 .rules li.ok .head { color: #66bb6a; }
 .rules li.ko .head { color: #ef5350; }
-.rules details { margin-top: 6px; font-size: .85rem; color: var(--muted); }
-.rules summary { cursor: pointer; }
-.rules details p { margin: 6px 0 0; }
 
 .win {
   border: 2px solid var(--accent);

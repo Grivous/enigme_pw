@@ -47,6 +47,7 @@
     if (ans) eq(finalAnswer(pw), ans, `réponse ${pw}`);
   }
 
+  eq(stripWhitespace("Ab c\n1\t2"), "Abc12", "sans blancs");
   eq(revealedCount(0, ""), 1, "révèle 1");
   eq(revealedCount(0, "Alpha!1950U235x92x1"), 10, "révèle 10");
   eq(revealedCount(5, ""), 5, "ne recule pas");

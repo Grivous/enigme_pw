@@ -70,7 +70,6 @@ const RULES = [
   { id: 6, text: "Ton mot de passe doit contenir le nom d'un rayonnement.",
     check: pw => RADIATIONS.some(r => normalize(pw).includes(r)) },
   { id: 7, text: "Ton mot de passe doit contenir un isotope radioactif, en notation chimique. Un seul !",
-    hint: true,
     check: pw => chosenIsotope(pw) !== null },
   { id: 8, text: "La somme des chiffres de ton mot de passe doit être un nombre premier.",
     check: pw => isPrime(digitSum(pw)) },
